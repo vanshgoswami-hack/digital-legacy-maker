@@ -49,11 +49,10 @@ src/lib/              Demo state, plan generation, and utilities
 ## Checks
 
 ```bash
+npm test
 npm run lint
 npx tsc --noEmit
 ```
-
-The repository's `npm test` script currently invokes `npx tsx` without declaring `tsx` as a project dependency; install/add that dependency before relying on the self-check in a clean environment.
 
 ## Data and privacy
 

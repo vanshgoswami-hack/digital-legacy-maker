@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "npx tsx src/lib/self-check.ts"
+    "test": "node --import tsx src/lib/self-check.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.60",
@@ -29,6 +29,7 @@
     "eslint-plugin-import": "^2.32.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
