@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 # Digital Legacy Maker
 
 Digital Legacy Maker is a hackathon/demo app for recording digital asset metadata, planning handover instructions, assigning trusted contacts, and exploring an inactivity safeguard. It stores demo state in the browser's `localStorage` and includes sample data.
