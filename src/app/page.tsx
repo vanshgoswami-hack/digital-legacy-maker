@@ -36,7 +36,7 @@ const FEATURES = [
   {
     icon: Hexagon,
     title: "Web3 Dead-Man Switch",
-    desc: "Polygon testnet safeguard simulation for crypto — never stores seed phrases.",
+    desc: "A local simulation of a Polygon testnet safeguard workflow for crypto.",
   },
   {
     icon: Shield,
@@ -70,7 +70,7 @@ export default function LandingPage() {
           <div>
             <div className="mb-4 inline-flex items-center gap-2 border-2 border-black bg-white px-3 py-1 text-xs font-bold uppercase text-black shadow-[2px_2px_0px_rgba(0,0,0,1)]">
               <Shield className="h-3.5 w-3.5" />
-              Passwords & private keys never stored
+              Demo only · details stay in browser storage
             </div>
             <h1 className="text-balance text-4xl font-black uppercase tracking-tight text-black md:text-5xl">
               Organize your digital life.

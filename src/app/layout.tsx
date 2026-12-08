@@ -18,7 +18,7 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: "Digital Legacy Manager — AI + Web3",
   description:
-    "Privacy-first AI platform to catalog digital assets, generate legacy plans, assign nominees, and demo Web3 dead-man switch safeguards. Passwords and private keys are never stored.",
+    "Digital Legacy Manager demo: catalog digital assets, generate plans, assign nominees, and simulate Web3 safeguards. Data is stored in browser local storage; do not enter secrets.",
 };
 
 export default function RootLayout({

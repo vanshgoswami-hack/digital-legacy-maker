@@ -288,9 +288,10 @@ export default function AssetsPage() {
               />
             </div>
             <div className="sm:col-span-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs text-amber-200/90">
-              ⚠️ Do not paste passwords, seed phrases, private keys, OTPs, or
-              recovery codes. This form rejects that class of data by design —
-              only metadata and instructions belong here.
+              ⚠️ Do not enter passwords, seed phrases, private keys, OTPs, or
+              recovery codes. This demo cannot detect or block secrets in free-text
+              fields. Saved details stay in this browser&apos;s local storage; optional
+              AI plan generation sends asset metadata to Google.
             </div>
             <div className="sm:col-span-2 flex justify-end gap-2">
               <Button

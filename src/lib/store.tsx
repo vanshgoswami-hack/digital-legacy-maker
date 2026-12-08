@@ -29,10 +29,6 @@ import {
 import { createDemoState, createEmptyState } from "./demo-data";
 import { uid } from "./utils";
 
-// Tracks titles of risks the user explicitly resolved — persists across recalc
-type ResolvedSet = Set<string>;
-const resolvedTitles: ResolvedSet = new Set();
-
 const STORAGE_KEY = "dlm_state_v1";
 
 type StoreContextValue = {
@@ -87,7 +83,10 @@ function recalc(state: AppState): AppState {
     state.emergencyPlan,
     state.web3
   );
-  // Preserve manually-resolved risks by title (module-level Set survives re-renders)
+  // Keep resolutions in AppState so they survive scans, reloads, and resets.
+  const resolvedTitles = new Set(
+    state.risks.filter((risk) => risk.resolved).map((risk) => risk.title)
+  );
   const merged = risks.map((r) =>
     resolvedTitles.has(r.title) ? { ...r, resolved: true } : r
   );
@@ -110,6 +109,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as AppState;
+        // Hydrate client-only persisted state after the first render.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setState(recalc(parsed));
       }
     } catch {
@@ -367,22 +368,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         }));
       },
       runRiskScan: () => {
-        setState((s) => {
-          const freshRisks = scanRisks(
-            s.assets,
-            s.contacts,
-            s.emergencyPlan,
-            s.web3
-          );
-          const readinessScore = computeReadinessScore({
-            assets: s.assets,
-            contacts: s.contacts,
-            risks: freshRisks,
-            emergencyPlan: s.emergencyPlan,
-            web3: s.web3,
-          });
-          return { ...s, risks: freshRisks, readinessScore };
-        });
+        setAndRecalc((s) => s);
         pushNotification({
           type: "risk",
           title: "AI risk scan finished",
@@ -391,9 +377,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       },
       resolveRisk: (riskId) => {
         setState((s) => {
-          const risk = s.risks.find((r) => r.id === riskId);
-          // Persist resolution across recalc by remembering the risk title
-          if (risk) resolvedTitles.add(risk.title);
           return recalc({
             ...s,
             risks: s.risks.map((r) =>

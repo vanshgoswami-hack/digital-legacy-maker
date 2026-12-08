@@ -32,7 +32,7 @@ const score = computeReadinessScore({
 assert(score >= 0 && score <= 100, `Score out of bounds: ${score}`);
 console.log(`✓ Readiness score calculation verified (${score}/100)`);
 
-// 4. Check AI asset plan generator (zero-knowledge compliance)
+// 4. Check local asset plan guidance avoids requesting credentials
 for (const asset of demo.assets) {
   const plan = generateAssetPlan(asset);
   assert(plan.steps.length > 0, `Plan steps empty for ${asset.name}`);
@@ -40,7 +40,7 @@ for (const asset of demo.assets) {
   assert(!combinedText.includes("enter your password"), "Plan must not ask for password");
   assert(!combinedText.includes("enter seed phrase") && !combinedText.includes("enter private key"), "Plan must not ask to enter seed phrase or private keys");
 }
-console.log("✓ Zero-Knowledge rule verified on all asset plans (no secrets requested)");
+console.log("✓ Local plan guidance avoids requesting passwords and private keys");
 
 // 5. Check subscription suggestions
 const sub = demo.assets.find((a) => a.category === "subscription");

@@ -28,8 +28,9 @@ export default function PrdPage() {
           <p className="mt-3 text-base">
             Help users organize their digital life and create clear instructions
             for what should happen to their digital assets — banking metadata,
-            social, email, cloud, subscriptions, domains, and crypto — without
-            ever storing passwords, seed phrases, or private keys.
+            social, email, cloud, subscriptions, domains, and crypto. This demo
+            stores data in browser localStorage and must not be used for real
+            personal or secret information.
           </p>
         </section>
 
@@ -51,20 +52,22 @@ export default function PrdPage() {
         <section>
           <h2 className="text-xl font-black uppercase text-black border-b-4 border-black pb-2">Stack</h2>
           <p className="mt-3 text-base">
-            Next.js 14 · React · TypeScript · Tailwind CSS · localStorage
-            persistence · Solidity reference contract for Polygon testnet
+            Next.js 16 · React · TypeScript · Tailwind CSS · browser localStorage
+            persistence · simulated Polygon testnet safeguard
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-black uppercase text-black border-b-4 border-black pb-2">Security rules</h2>
           <p className="mt-3 text-base font-bold text-rose-600">
-            Never store: passwords, seed phrases, private keys, OTPs, recovery
-            codes.
+            This demo has no encrypted vault or account isolation. State is saved
+            in browser localStorage, which is readable on this device. Do not enter
+            passwords, seed phrases, private keys, OTPs, or recovery codes. If AI
+            planning is configured, asset metadata is sent to Google for generation.
           </p>
           <p className="mt-2 text-base font-bold text-emerald-600">
-            Do store: asset metadata, instructions, nominee metadata, workflow
-            status, risk information.
+            Stored demo data: asset metadata, instructions, nominee metadata,
+            workflow status, and risk information.
           </p>
         </section>
 

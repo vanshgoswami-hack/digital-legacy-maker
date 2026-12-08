@@ -13,7 +13,7 @@ Digital Legacy Maker is a hackathon/demo app for recording digital asset metadat
 
 ## Stack
 
-- Next.js 14, React 18, TypeScript, and Tailwind CSS
+- Next.js 16, React 19, TypeScript, and Tailwind CSS
 - Browser `localStorage` for demo state
 - Optional Gemini API route for generated plans
 - A Solidity reference contract under `contracts/`

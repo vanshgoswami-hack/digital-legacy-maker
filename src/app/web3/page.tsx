@@ -39,10 +39,14 @@ export default function Web3Page() {
 
   // Fix: sync simDays with store when inactivity threshold or simulated days change
   useEffect(() => {
+    // The store can change after localStorage hydration or another page action.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSimDays(web3.simulatedDaysInactive ?? 0);
   }, [web3.simulatedDaysInactive]);
 
   useEffect(() => {
+    // Keep the editable threshold aligned when persisted demo state is loaded.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!web3.enabled) setDays(web3.inactivityDays);
   }, [web3.inactivityDays, web3.enabled]);
 
@@ -59,8 +63,7 @@ export default function Web3Page() {
           Web3 Dead-Man&apos;s Switch
         </h1>
         <p className="mt-1 text-sm font-bold uppercase text-black/60">
-          Polygon Amoy testnet demo — inactivity timer → nominee workflow.{" "}
-          <strong className="text-black">No private keys stored.</strong>
+          Local Polygon Amoy workflow simulation — no blockchain connection or on-chain handover.
         </p>
       </div>
 
